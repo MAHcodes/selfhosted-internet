@@ -1,0 +1,7 @@
+services:
+  rsshub:
+    container_name: rsshub
+    image: diygod/rsshub:latest
+    restart: unless-stopped
+    ports:
+      - 1200:1200
