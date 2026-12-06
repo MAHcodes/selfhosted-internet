@@ -2,6 +2,6 @@ services:
   excalidraw:
     container_name: excalidraw
     image: excalidraw/excalidraw:latest
-    restart: no
+    restart: unless-stopped
     ports:
       - 86:80

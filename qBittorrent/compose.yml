@@ -2,6 +2,7 @@ services:
   qb:
     container_name: qb
     image: lscr.io/linuxserver/qbittorrent:latest
+    restart: unless-stopped
     environment:
       - PUID=1000
       - PGID=1000
@@ -14,4 +15,3 @@ services:
       - 8080:8080
       - 6881:6881
       - 6881:6881/udp
-    restart: no

@@ -16,25 +16,6 @@ services:
     volumes:
       - ./flaresolverr:/config
 
-  prowlarr:
-    container_name: prowlarr
-    image: ghcr.io/hotio/prowlarr
-    restart: unless-stopped
-    depends_on:
-      - flaresolverr
-    ports:
-      - "9696:9696"
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - UMASK=002
-      - TZ=Asia/Beirut
-      - WEBUI_PORTS=9696/tcp
-    networks:
-      - media
-    volumes:
-      - ./prowlarr:/config
-
   qbittorrent:
     container_name: qbittorrent
     image: lscr.io/linuxserver/qbittorrent:latest
@@ -52,6 +33,26 @@ services:
       - 8080:8080
       - 6881:6881
       - 6881:6881/udp
+
+  prowlarr:
+    container_name: prowlarr
+    image: ghcr.io/hotio/prowlarr
+    restart: unless-stopped
+    depends_on:
+      - flaresolverr
+      - qbittorrent
+    ports:
+      - "9696:9696"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=002
+      - TZ=Asia/Beirut
+      - WEBUI_PORTS=9696/tcp
+    networks:
+      - media
+    volumes:
+      - ./prowlarr:/config
 
   radarr:
     container_name: radarr
@@ -74,23 +75,6 @@ services:
     volumes:
       - ./radarr:/config
       - ./data:/data
-
-  bazarr:
-    container_name: bazarr
-    image: lscr.io/linuxserver/bazarr:latest
-    restart: unless-stopped
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Asia/Beirut
-    volumes:
-      - ./bazarr:/config
-      - ./data/media/movies/:/movies
-      - ./data/media/tv/:/tv
-    ports:
-      - 6767:6767
-    networks:
-      - media
 
   lidarr:
     container_name: lidarr
@@ -137,6 +121,7 @@ services:
       - ./data:/data
 
   aurral:
+    container_name: aurral
     image: ghcr.io/lklynet/aurral:latest
     restart: unless-stopped
     ports:
